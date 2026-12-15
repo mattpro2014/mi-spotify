@@ -1,0 +1,33 @@
+MI SPOTIFY - Instalación en iPad (gratis)
+
+A) PUBLICAR (una sola vez, con GitHub Pages)
+1. Descomprime mi-spotify.zip en la app Archivos (toca el .zip).
+2. En Safari entra a github.com, crea una cuenta gratis y luego abre github.com/new
+3. Nombre: mi-spotify. Visibilidad: Public. Toca "Create repository".
+4. Toca "uploading an existing file", elige TODOS los archivos de la carpeta
+   (sueltos, no la carpeta) y toca "Commit changes".
+5. Settings > Pages > Source: "Deploy from a branch" > rama main, carpeta /(root) > Save.
+6. Espera unos minutos. Tu app estará en https://TU-USUARIO.github.io/mi-spotify/
+
+B) INSTALAR
+1. Abre esa dirección en Safari.
+2. Botón Compartir > "Agregar a pantalla de inicio" > deja activo "Abrir como app web".
+3. Abre la app desde su icono (con internet la primera vez).
+4. Importa tu música DENTRO de la app instalada: su almacenamiento es distinto al de Safari.
+
+C) PRUEBAS IMPORTANTES
+- Modo avión: cierra la app, activa el modo avión, ábrela y reproduce.
+- Segundo plano: reproduce 2 o 3 canciones, bloquea el iPad y comprueba que pasa a la siguiente.
+- Cierra la app por completo, ábrela otra vez y comprueba que vuelve a sonar.
+  Si algo falla: exporta un respaldo (Ajustes), borra el icono y vuelve a agregarlo
+  con "Abrir como app web" DESACTIVADO (así se usa dentro de Safari). Importa de nuevo
+  tu música y restaura el respaldo. En Safari, los datos pueden borrarse si pasas
+  varios días de uso de Safari sin abrir la página.
+
+CUIDADO
+- Borrar el icono o los datos de sitios web de Safari borra tu música de la app.
+  Conserva los archivos originales en Archivos, iCloud o una computadora.
+
+ACTUALIZAR
+- Si cambias algún archivo, sube también sw.js cambiando 'mi-spotify-v1' por 'mi-spotify-v2'.
+  Abre la app con internet, ciérrala y vuelve a abrirla.

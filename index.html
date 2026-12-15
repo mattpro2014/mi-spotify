@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+<title>Mi Spotify</title>
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Spotify">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="view" tabindex="-1"></main>
+
+<div id="mini" hidden>
+  <div id="mini-progress"><i></i></div>
+  <button class="mini-info" data-action="open-player" aria-label="Abrir reproductor">
+    <span class="cover sm" id="mini-cover"></span>
+    <span class="meta"><b id="mini-title"></b><small id="mini-artist"></small></span>
+  </button>
+  <button class="icon" data-action="fav-current" id="mini-fav" aria-label="Favorita"></button>
+  <button class="icon" data-action="prev" data-icon="prev" aria-label="Anterior"></button>
+  <button class="icon play-mini" data-action="toggle" id="mini-play" aria-label="Reproducir"></button>
+  <button class="icon" data-action="next" data-icon="next" aria-label="Siguiente"></button>
+</div>
+
+<nav id="nav">
+  <button data-action="tab" data-tab="home"><span data-icon="home"></span>Inicio</button>
+  <button data-action="tab" data-tab="search"><span data-icon="search"></span>Buscar</button>
+  <button data-action="tab" data-tab="library"><span data-icon="library"></span>Biblioteca</button>
+  <button data-action="tab" data-tab="favorites"><span data-icon="heart"></span>Favoritas</button>
+  <button data-action="tab" data-tab="downloads"><span data-icon="download"></span>Descargadas</button>
+</nav>
+
+<section id="player" hidden aria-label="Reproductor">
+  <header>
+    <button class="icon" data-action="close-player" data-icon="down" aria-label="Cerrar"></button>
+    <strong>Reproduciendo</strong>
+    <button class="icon" data-action="current-menu" data-icon="more" aria-label="Más opciones"></button>
+  </header>
+  <div class="player-body">
+    <div class="cover xl" id="p-cover"></div>
+    <div class="controls">
+      <div class="p-head">
+        <div class="meta"><b id="p-title"></b><small id="p-artist"></small></div>
+        <button class="icon" data-action="fav-current" id="p-fav" aria-label="Favorita"></button>
+      </div>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progreso">
+      <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+      <div class="buttons">
+        <button class="icon" data-action="shuffle" id="p-shuffle" data-icon="shuffle" aria-label="Aleatorio"></button>
+        <button class="icon big" data-action="prev" data-icon="prev" aria-label="Anterior"></button>
+        <button class="play-big" data-action="toggle" id="p-play" aria-label="Reproducir"></button>
+        <button class="icon big" data-action="next" data-icon="next" aria-label="Siguiente"></button>
+        <button class="icon" data-action="repeat" id="p-repeat" aria-label="Repetir"></button>
+      </div>
+      <div class="volume">
+        <button class="icon" data-action="mute" id="p-mute" aria-label="Silenciar"></button>
+        <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volumen">
+        <span id="volume-note" hidden>El volumen se ajusta con los botones del iPad</span>
+      </div>
+      <button class="pill ghost" data-action="queue">Ver cola de reproducción</button>
+    </div>
+  </div>
+</section>
+
+<div id="sheet" hidden><div class="backdrop" data-action="close-sheet"></div><div class="panel" role="dialog" aria-modal="true"></div></div>
+<div id="busy" hidden><div><p id="busy-text"></p><progress id="busy-bar" max="1" value="0"></progress></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="file-input" multiple hidden accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.aif,.aiff,.caf,.ogg,.opus">
+<input type="file" id="cover-input" hidden accept="image/*">
+<input type="file" id="backup-input" hidden accept=".json,application/json">
+<audio id="audio" preload="auto" playsinline></audio>
+
+<script src="meta.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
